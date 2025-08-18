@@ -1,0 +1,44 @@
+{% extends 'main/base.html' %}
+{% block title %}Our Trainings | TERA Arc{% endblock %}
+{% block hero %}
+<div class="hero">
+    <div class="hero-title">Our Trainings<span class="cursor"></span></div>
+    <div class="hero-sub">Explore our latest training programs.</div>
+    <pre style="margin-top:2.5rem;"><code><span class="code-keyword">#</span> <span class="code-comment">Learn. Code. Grow.</span></code></pre>
+</div>
+{% endblock %}
+{% block content %}
+<div class="card fade-in" style="margin-bottom:2.5rem;">
+    <form method="get" class="search-bar">
+        <input type="text" name="q" placeholder="Search trainings..." value="{{ query }}">
+        <button type="submit" class="btn">Search</button>
+    </form>
+</div>
+<div class="card fade-in">
+    <h2>Our Trainings</h2>
+    {% if trainings %}
+        <ul style="padding:0;list-style:none;">
+        {% for training in trainings %}
+            <li class="card fade-in" style="margin-bottom:2rem;">
+                <h3>{{ training.title }}</h3>
+                <p><strong>Price:</strong> {{ training.price }} L.E</p>
+                <p><strong>Start Date:</strong> {{ training.start_date }}</p>
+                <p><strong>End Date:</strong> {{ training.end_date }}</p>
+                <pre style="margin: 1em 0; white-space: pre-wrap;"><code>{{ training.description|linebreaksbr }}</code></pre>
+                {% if training.image %}
+                    <img src="{{ training.image.url }}" alt="{{ training.title }} image" style="max-width:200px;display:block;margin-bottom:1rem;"/>
+                {% endif %}
+                {% if training.file %}
+                    <a href="{{ training.file.url }}" target="_blank" class="btn">Download related file</a>
+                {% endif %}
+                {% if training.link %}
+                    <a href="{{ training.link }}" target="_blank" class="btn" style="margin-left:0.5rem;">Enroll Now</a>
+                {% endif %}
+            </li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p>No trainings available at the moment. Please check back later.</p>
+    {% endif %}
+</div>
+{% endblock %}
